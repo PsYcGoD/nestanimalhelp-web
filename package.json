@@ -1,0 +1,35 @@
+{
+  "name": "website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "scrape:mumbai": "python scrapers/google_places.py --city Mumbai --radius 50 --output data/mumbai_orgs.json",
+    "scrape:delhi": "python scrapers/google_places.py --city Delhi --radius 50 --output data/delhi_orgs.json",
+    "scrape:goa": "python scrapers/google_places.py --city Goa --radius 50 --output data/goa_orgs.json",
+    "scrape:pune": "python scrapers/google_places.py --city Pune --radius 50 --output data/pune_orgs.json",
+    "scrape:all": "python scrapers/google_places.py --all-cities --radius 50 --output data/all_cities_orgs.json",
+    "data:combine": "cd scrapers && python combine_all_data.py",
+    "data:import-sql": "python scrapers/generate_supabase_import.py",
+    "data:check": "node scripts/check-supabase-data.cjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.110.0",
+    "next": "16.2.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
